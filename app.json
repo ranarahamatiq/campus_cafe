@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "green-bean-cafe",
+    "slug": "green-bean-cafe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "greenbeancafe",
+    "userInterfaceStyle": "automatic",
+    "web": { "output": "server" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}
