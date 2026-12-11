@@ -1,4 +1,5 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import MenuCard from '../components/MenuCard';
 
@@ -14,6 +15,22 @@ const MENU_ITEMS = [
 ];
 
 export default function MenuScreen() {
+  // Q3: the count and the total are kept in state variables on this screen.
+  const [orderCount, setOrderCount] = useState(0);
+  const [orderTotal, setOrderTotal] = useState(0);
+
+  // Called when a card is tapped: adds that item to the order.
+  function handleAddToOrder(item) {
+    setOrderCount(orderCount + 1);
+    setOrderTotal(orderTotal + item.price);
+  }
+
+  // Clear Order button: puts both back to zero.
+  function handleClear() {
+    setOrderCount(0);
+    setOrderTotal(0);
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Green Bean Cafe</Text>
@@ -25,10 +42,22 @@ export default function MenuScreen() {
           data={MENU_ITEMS}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
-            <MenuCard name={item.name} price={item.price} details={item.details} />
+            <MenuCard
+              name={item.name}
+              price={item.price}
+              details={item.details}
+              onPress={() => handleAddToOrder(item)}
+            />
           )}
         />
       )}
+      <View style={styles.order}>
+        <Text style={styles.orderText}>Items: {orderCount}</Text>
+        <Text style={styles.orderText}>Total: Rs. {orderTotal}</Text>
+      </View>
+      <TouchableOpacity onPress={handleClear} style={styles.clearButton}>
+        <Text style={styles.clearText}>Clear Order</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -38,4 +67,19 @@ const styles = StyleSheet.create({
   title: { fontSize: 26, fontWeight: 'bold', marginBottom: 8 },
   count: { fontSize: 16, color: '#555', marginBottom: 12 },
   empty: { fontSize: 16, color: '#888', marginTop: 20, textAlign: 'center' },
+  order: {
+    marginTop: 16,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#ddd',
+  },
+  orderText: { fontSize: 18, fontWeight: 'bold', marginBottom: 4 },
+  clearButton: {
+    marginTop: 12,
+    backgroundColor: '#c62828',
+    paddingVertical: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  clearText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
 });
